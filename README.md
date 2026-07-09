@@ -127,6 +127,17 @@ NEXT_PUBLIC_API_URL=https://estatehub-api.vercel.app/
 Replace the URLs with your backend server.
 
 ---
+## 🔑 Demo Account
+
+To explore the Admin Dashboard, you can use the following demo account:
+
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | reemsina99@gmail.com | 123456789 |
+
+> **Note:** This account is intended for demonstration purposes only.
+
+
 
 ## 🔐 Authentication
 
