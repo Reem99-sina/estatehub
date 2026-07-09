@@ -1,0 +1,76 @@
+import axios from "axios";
+// import { triggerLogout } from "../contexts/authEvents";
+import { clearAuthStorage, loadToken } from "../lib/storage";
+export const publicRoutes = ["/login", "/register", "/verify-email", "/verify",'/forgot-password', '/reset-password'];
+
+const api = axios.create({
+  baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000/api",
+});
+
+api.interceptors.request.use(async (config) => {
+  const token = await loadToken();
+
+  const isFormData =
+    typeof FormData !== "undefined" &&
+    config.data &&
+    config.data.constructor &&
+    config.data.constructor.name === "FormData";
+
+  config.headers = config.headers || {};
+
+  if (token) {
+    config.headers.Authorization = `Bearer ${token.toString().trim()}`;
+  }
+
+  // Only set JSON header if NOT FormData
+  if (!isFormData && config.data) {
+    config.headers["Content-Type"] = "application/json";
+  }
+
+  return config;
+});
+
+api.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    const message =
+      error?.response?.data?.message ||
+      error?.response?.data?.error ||
+      error?.response?.data?.errors?.map((ele:any) => ele?.message)?.join(",") ||
+      "Request failed";
+    const status = error?.response?.status;
+    const path = typeof window !== "undefined" ? window.location.pathname : "";
+    const isPublicRoute = publicRoutes.some((route) => path.startsWith(route));
+
+    if (status === 401 || status === 403) {
+      await clearAuthStorage();
+      if (!isPublicRoute) {
+        triggerLogout();
+      }
+
+      throw new Error(message || "Unauthorized");
+    }
+
+    return Promise.reject(message);
+  },
+);
+
+export async function apiRequest(path: string, options: any = {}) {
+  const response = await api.request({
+    url: path,
+    ...options,
+    data: options?.body,
+  });
+
+  return response.data;
+}
+
+let logoutFn: (() => void) | null = null;
+
+export const setLogoutFn = (fn: () => void) => {
+  logoutFn = fn;
+};
+
+export const triggerLogout = () => {
+  logoutFn?.();
+};
