@@ -14,7 +14,7 @@ export function PropertiesMain() {
 
   return (
     <div className="flex flex-col flex-1 items-center justify-center font-sans">
-      <div className="mt-10 rounded-3xl border border-white/20 bg-white/10 dark:bg-black/30 backdrop-blur-xl shadow-2xl  p-4 lg:p-5 relative -z-1">
+      <div className="mt-10 rounded-3xl border border-white/20 bg-white/10 dark:bg-black/30 backdrop-blur-xl shadow-2xl  p-4 lg:p-5 ">
         <FilterComponent />
 
         {isLoading ? (

@@ -34,7 +34,7 @@ export function NotificationComponent() {
         <div
           className={clsx(
             user?.role == "customer" ? "right-0" : "-left-2",
-            "absolute  mt-3 w-96 rounded-xl border border-slate-700 bg-slate-900 shadow-2xl z-50",
+            "absolute   mt-3 w-96 rounded-xl border border-slate-700 bg-slate-900 shadow-2xl  z-100",
           )}
         >
           <div className="flex items-center justify-between border-b border-slate-700 p-4">

@@ -14,7 +14,7 @@ export function FilterComponent() {
   };
 
   return (
-    <div className="mt-10 rounded-3xl border border-white/20 bg-white/10 dark:bg-black/30 backdrop-blur-xl shadow-2xl  p-4 lg:p-5 relative -z-1">
+    <div className="mt-10 rounded-3xl border border-white/20 bg-white/10 dark:bg-black/30 backdrop-blur-xl shadow-2xl  p-4 lg:p-5 relative z-1- ">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 items-center">
         {/* Search */}
         <div className="lg:col-span-2">

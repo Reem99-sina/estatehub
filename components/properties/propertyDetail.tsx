@@ -27,7 +27,7 @@ export function PropertyDetail({ id,admin }: { id: string,admin:boolean }) {
   }, []);
   return (
     <>
-      <div className="mt-10 rounded-3xl border border-white/20 bg-white/10 dark:bg-black/30 backdrop-blur-xl shadow-2xl  p-4 lg:p-5 relative -z-1">
+      <div className="mt-10 rounded-3xl border border-white/20 bg-white/10 dark:bg-black/30 backdrop-blur-xl shadow-2xl  p-4 lg:p-5 ">
         <div className="flex justify-around w-full gap-7 flex-wrap items-stretch relative">
           {property?.images && (
             <div className="  h-full relative xl:sticky  top-0  xl:top-24">

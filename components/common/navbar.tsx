@@ -14,7 +14,7 @@ export function NavBar() {
   const { user, logout } = useAuth();
 
   return (
-    <nav className="w-full shadow-md  backdrop-blur-md">
+    <nav className="w-full shadow-md  backdrop-blur-md  relative z-50">
       <div className="text-white max-w-7xl mx-auto h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="text-2xl font-bold">
