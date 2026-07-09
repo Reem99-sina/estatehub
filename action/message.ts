@@ -32,10 +32,8 @@ export function useSendMessage() {
       });
     },
     onSuccess: (data) => {
-     
-      const id=data?.data?.conversation
       queryClient.invalidateQueries({
-        queryKey: ["conversation",id],
+        queryKey: ["conversation",'user'],
       });
       queryClient.invalidateQueries({
         queryKey: ["notifications"],

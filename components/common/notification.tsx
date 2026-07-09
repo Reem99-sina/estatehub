@@ -4,6 +4,8 @@ import {
   useMarkNotificationAsRead,
   useNotification,
 } from "@/action/notification";
+import { useAuth } from "@/hooks/useAuth";
+import clsx from "clsx";
 import { Bell } from "lucide-react";
 import { useState } from "react";
 
@@ -11,7 +13,7 @@ export function NotificationComponent() {
   const { data } = useNotification();
   const { mutateAsync: markAsRead } = useMarkNotificationAsRead();
   const { mutateAsync: markAll } = useMarkAllNotificationsAsRead();
-
+  const { user } = useAuth();
   const [open, setOpen] = useState(false);
 
   const notifications = data?.data ?? [];
@@ -29,13 +31,21 @@ export function NotificationComponent() {
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-3 w-96 rounded-xl border border-slate-700 bg-slate-900 shadow-2xl z-50">
+        <div
+          className={clsx(
+            user?.role == "customer" ? "right-0" : "-left-2",
+            "absolute  mt-3 w-96 rounded-xl border border-slate-700 bg-slate-900 shadow-2xl z-50",
+          )}
+        >
           <div className="flex items-center justify-between border-b border-slate-700 p-4">
             <h3 className="font-semibold text-white">Notifications</h3>
 
             {notifications?.length > 0 && (
               <button
-                onClick={() => {markAll();setOpen(false)}}
+                onClick={() => {
+                  markAll();
+                  setOpen(false);
+                }}
                 className="text-sm text-blue-400 hover:text-blue-300"
               >
                 Mark all as read
@@ -55,7 +65,7 @@ export function NotificationComponent() {
                       await markAsRead({
                         notificationId: notification._id,
                       });
-                      setOpen(false)
+                      setOpen(false);
                     }
                   }}
                   className={`w-full border-b border-slate-800 p-4 text-left transition hover:bg-slate-800 ${

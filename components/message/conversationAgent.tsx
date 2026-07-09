@@ -56,8 +56,7 @@ export function ConversationAgent({
     if (
       lastMessage &&
       user?._id &&
-      lastMessage.sender._id !== user._id &&
-      !lastMessage.isRead
+      lastMessage.sender._id != user._id 
     ) {
       socket?.emit("messageRead", {
         messageId: lastMessage._id,
